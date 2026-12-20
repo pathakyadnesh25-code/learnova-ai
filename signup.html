@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Create Account | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .auth-wrap{max-width:540px;margin:45px auto;padding:0 18px}
+    .auth-card{padding:32px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.045)}
+    .auth-card input,.auth-card select{width:100%;margin:7px 0 16px;padding:13px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#171d30;color:inherit}
+    .auth-card label{font-size:14px}
+    .auth-card button{width:100%}
+    .auth-note{font-size:13px;opacity:.7;line-height:1.6}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container navbar">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+    <nav class="nav-links"><a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="pricing.html">Pricing</a></nav>
+    <div class="nav-actions"><a class="btn btn-outline" href="login.html">Log in</a></div>
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <section class="auth-card">
+    <div class="icon-box">🚀</div>
+    <span class="eyebrow">START YOUR JOURNEY</span>
+    <h1>Create your account</h1>
+    <p>Join LEARNOVA.AI and organise your preparation in one place.</p>
+
+    <form id="signupForm">
+      <label for="fullName">Full name</label>
+      <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+
+      <label for="signupEmail">Email address</label>
+      <input id="signupEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+      <label for="mobile">Mobile number</label>
+      <input id="mobile" name="mobile" type="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+      <label for="exam">Your target examination</label>
+      <select id="exam" name="exam" required>
+        <option value="">Select examination</option>
+        <option value="jee-main">JEE Main</option>
+        <option value="jee-advanced">JEE Advanced</option>
+        <option value="neet-ug">NEET UG</option>
+        <option value="mht-cet">MHT-CET</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="newPassword">Create password</label>
+      <input id="newPassword" name="password" type="password" minlength="8" placeholder="Minimum 8 characters" autocomplete="new-password" required>
+
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" name="confirmPassword" type="password" minlength="8" placeholder="Enter password again" autocomplete="new-password" required>
+
+      <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0 20px">
+        <input type="checkbox" id="terms" required style="width:auto;margin:3px 0">
+        <span class="auth-note">I agree to the platform's terms and privacy policy when they are published.</span>
+      </label>
+
+      <button class="btn btn-primary" type="submit">Create account</button>
+      <p id="signupMessage" role="status" aria-live="polite" class="auth-note"></p>
+    </form>
+
+    <p style="margin-top:18px">Already have an account? <a href="login.html">Log in</a></p>
+    <p class="auth-note">Registration is currently a frontend preview. Real account creation and secure password storage will be implemented through Supabase. Do not enter a real password on this demo form.</p>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const password = document.getElementById("newPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("signupMessage");
+
+  if (password !== confirm) {
+    message.textContent = "Your passwords do not match. Please try again.";
+    return;
+  }
+
+  message.textContent = "Your registration form is ready. Account creation will be activated after Supabase authentication is connected.";
+});
+</script>
+</body>
+</html>
+
