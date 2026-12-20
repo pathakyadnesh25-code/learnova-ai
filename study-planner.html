@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .planner-form input,.planner-form textarea,.planner-form select{width:100%;padding:13px;margin:8px 0 16px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#171d30;color:inherit}
+    .task{display:flex;align-items:flex-start;gap:12px;padding:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .task.done span{text-decoration:line-through;opacity:.55}
+    .task button{margin-left:auto}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="student-dashboard.html">Dashboard</a><a href="my-courses.html">My Courses</a><a href="my-progress.html">Progress</a><a href="study-planner.html">Study Planner</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="profile.html">Profile</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">PLAN YOUR SUCCESS</span>
+    <h1>Your personal <span style="color:#8b7cff">study planner.</span></h1>
+    <p>Set a daily target, create study tasks and build a consistent routine.</p>
+  </div></section>
+
+  <section class="section"><div class="container grid">
+    <article class="card">
+      <span class="eyebrow">DAILY STUDY GOAL</span>
+      <h2>Set your target</h2>
+      <form class="planner-form" id="goalForm">
+        <label for="dailyGoal">Daily study time (minutes)</label>
+        <input id="dailyGoal" type="number" min="15" max="1440" step="15" placeholder="Example: 120" required>
+        <button class="btn btn-primary" type="submit">Save daily goal</button>
+      </form>
+      <p id="goalMessage" role="status"></p>
+    </article>
+
+    <article class="card">
+      <span class="eyebrow">ADD A TASK</span>
+      <h2>Plan your study session</h2>
+      <form class="planner-form" id="taskForm">
+        <label for="taskTitle">Task name</label>
+        <input id="taskTitle" type="text" placeholder="Example: Revise Laws of Motion" maxlength="100" required>
+        <label for="taskSubject">Subject</label>
+        <select id="taskSubject" required>
+          <option value="">Choose subject</option>
+          <option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option><option>Other</option>
+        </select>
+        <label for="taskDate">Study date</label>
+        <input id="taskDate" type="date" required>
+        <button class="btn btn-primary" type="submit">Add study task</button>
+      </form>
+    </article>
+  </div></section>
+
+  <section class="section"><div class="container card">
+    <div class="section-heading"><span class="eyebrow">YOUR SCHEDULE</span><h2>Study tasks</h2><p>Your tasks are saved in this browser on this device.</p></div>
+    <div id="taskList"><p>No tasks added yet. Create your first study task above.</p></div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const goalKey = "learnovaStudyPlan";
+  const tasksKey = "learnovaPlannerTasks";
+  const goalForm = document.getElementById("goalForm");
+  const taskForm = document.getElementById("taskForm");
+  const taskList = document.getElementById("taskList");
+
+  function read(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+    catch (e) { return fallback; }
+  }
+
+  function save(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  const currentPlan = read(goalKey, {});
+  document.getElementById("dailyGoal").value = currentPlan.dailyGoal || "";
+  document.getElementById("taskDate").value = new Date().toISOString().slice(0,10);
+
+  goalForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const dailyGoal = Number(document.getElementById("dailyGoal").value);
+    if (dailyGoal < 15 || dailyGoal > 1440) return;
+    const plan = read(goalKey, {});
+    plan.dailyGoal = dailyGoal;
+    save(goalKey, plan);
+    document.getElementById("goalMessage").textContent = "Your daily study goal has been saved on this device.";
+  });
+
+  function renderTasks() {
+    const tasks = read(tasksKey, []);
+    taskList.innerHTML = "";
+
+    if (!tasks.length) {
+      taskList.textContent = "No tasks added yet. Create your first study task above.";
+      return;
+    }
+
+    tasks.forEach(function (task, index) {
+      const row = document.createElement("div");
+      row.className = "task" + (task.done ? " done" : "");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = !!task.done;
+      checkbox.setAttribute("aria-label", "Mark task complete");
+      checkbox.addEventListener("change", function () {
+        const updated = read(tasksKey, []);
+        updated[index].done = checkbox.checked;
+        save(tasksKey, updated);
+        renderTasks();
+      });
+
+      const details = document.createElement("div");
+      const title = document.createElement("span");
+      title.textContent = task.title;
+      const meta = document.createElement("p");
+      meta.textContent = task.subject + " · " + task.date;
+      details.append(title, meta);
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "btn btn-outline";
+      remove.textContent = "Delete";
+      remove.addEventListener("click", function () {
+        const updated = read(tasksKey, []);
+        updated.splice(index, 1);
+        save(tasksKey, updated);
+        renderTasks();
+      });
+
+      row.append(checkbox, details, remove);
+      taskList.appendChild(row);
+    });
+  }
+
+  taskForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const tasks = read(tasksKey, []);
+    tasks.push({
+      title: document.getElementById("taskTitle").value.trim(),
+      subject: document.getElementById("taskSubject").value,
+      date: document.getElementById("taskDate").value,
+      done: false
+    });
+    save(tasksKey, tasks);
+    taskForm.reset();
+    document.getElementById("taskDate").value = new Date().toISOString().slice(0,10);
+    renderTasks();
+  });
+
+  renderTasks();
+});
+</script>
+</body>
+</html>
