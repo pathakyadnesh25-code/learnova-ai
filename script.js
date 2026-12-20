@@ -12,17 +12,17 @@
      Replace these two values with your own project details.
   ------------------------------------------------------- */
 
-  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-  const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+  const SUPABASE_URL = "https://nyvzbswhoaquicqmiqzg.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_M3cwdJd330gJOI09KlNRLg_2yPsLVzE";
 
   let supabaseClient = null;
 
   function initializeSupabase() {
     if (
       !SUPABASE_URL.startsWith("https://") ||
-      SUPABASE_URL.includes("YOUR_SUPABASE") ||
+      SUPABASE_URL.includes("https://nyvzbswhoaquicqmiqzg.supabase.co") ||
       !SUPABASE_KEY ||
-      SUPABASE_KEY.includes("YOUR_SUPABASE")
+      SUPABASE_KEY.includes("sb_publishable_M3cwdJd330gJOI09KlNRLg_2yPsLVzE")
     ) {
       console.warn("LEARNOVA: Add your Supabase URL and publishable/anon key.");
       return null;
