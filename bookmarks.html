@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookmarks | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .bookmark-item{padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:15px;margin-bottom:13px;background:rgba(255,255,255,.04)}
+    .bookmark-item button{margin-top:12px}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="student-dashboard.html">Dashboard</a><a href="my-courses.html">My Courses</a><a href="my-progress.html">Progress</a><a href="study-planner.html">Study Planner</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="profile.html">Profile</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">YOUR SAVED RESOURCES</span>
+    <h1>My <span style="color:#8b7cff">bookmarks.</span></h1>
+    <p>Keep useful study resources together for quick revision.</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center">
+        <div><h2>Saved resources</h2><p id="bookmarkSummary">Loading bookmarks...</p></div>
+        <button class="btn btn-outline" id="clearBookmarks" type="button">Clear all</button>
+      </div>
+      <div id="bookmarkList" style="margin-top:22px"></div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const key = "learnovaBookmarks";
+  const list = document.getElementById("bookmarkList");
+  const summary = document.getElementById("bookmarkSummary");
+
+  function read() {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(value) ? value : [];
+    } catch (e) { return []; }
+  }
+
+  function render() {
+    const items = read();
+    summary.textContent = items.length + " saved resource(s)";
+    list.innerHTML = "";
+
+    if (!items.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "You have not saved any resources yet. Use bookmark options in learning pages when they become available.";
+      list.appendChild(empty);
+      return;
+    }
+
+    items.forEach(function (item, index) {
+      const card = document.createElement("article");
+      card.className = "bookmark-item";
+
+      const title = document.createElement("h3");
+      title.textContent = typeof item === "string" ? item : (item.title || item.name || "Saved resource");
+
+      const description = document.createElement("p");
+      description.textContent = typeof item === "string" ? "Saved learning resource" : (item.description || item.subject || "Your saved resource");
+
+      card.append(title, description);
+
+      if (typeof item === "object" && item.url) {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = "Open resource →";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        card.appendChild(link);
+      }
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "btn btn-outline";
+      remove.textContent = "Remove bookmark";
+      remove.addEventListener("click", function () {
+        const updated = read();
+        updated.splice(index, 1);
+        localStorage.setItem(key, JSON.stringify(updated));
+        render();
+      });
+
+      card.appendChild(remove);
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById("clearBookmarks").addEventListener("click", function () {
+    if (confirm("Remove all saved bookmarks from this browser?")) {
+      localStorage.removeItem(key);
+      render();
+    }
+  });
+
+  render();
+});
+</script>
+</body>
+</html>
