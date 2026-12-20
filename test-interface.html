@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attempt Test | LEARNOVA.AI</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#080d1b;color:#f4f6ff}.top{padding:15px 22px;background:#111a2e;border-bottom:1px solid #293653;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:800;font-size:20px;color:#8c9cff}.brand span{color:#35d9e8}.timer{background:#292315;color:#ffdc86;padding:10px 15px;border-radius:10px;font-weight:bold}.wrap{max-width:1150px;margin:auto;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px}.panel{background:#111a2e;border:1px solid #293653;border-radius:16px;padding:22px}.muted{color:#aab4cf}.question{font-size:20px;line-height:1.6;margin:25px 0}.option{display:flex;gap:12px;align-items:center;padding:14px;margin:10px 0;background:#18243b;border:1px solid #293653;border-radius:11px;cursor:pointer}.option:has(input:checked){border-color:#7888ff;background:#202b50}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:bold;color:white;background:#5266e9}.secondary{background:#293653}.review{background:#805bc9}.danger{background:#c94e65}.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:15px}.num{padding:11px 5px;border:1px solid #405071;border-radius:8px;background:#18243b;color:white;cursor:pointer}.num.current{outline:2px solid #8b9bff}.num.answered{background:#236b60}.num.marked{background:#805bc9}.legend{font-size:12px;color:#aab4cf;line-height:2;margin-top:15px}.progress{height:7px;background:#293653;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;background:#43d8df;width:0}.hidden{display:none}@media(max-width:800px){.wrap{grid-template-columns:1fr}.numbers{grid-template-columns:repeat(5,1fr)}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">LEARNOVA<span>.AI</span> <small style="color:#aab4cf;font-size:12px"> DEMO TEST</small></div>
+    <div id="timer" class="timer">Time: 10:00</div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="muted" id="questionCount">Question 1 of 5</div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <h2 id="subject">Physics</h2>
+      <div class="question" id="questionText"></div>
+      <div id="options"></div>
+      <div class="actions">
+        <button class="btn secondary" id="previous">← Previous</button>
+        <button class="btn review" id="mark">Mark for Review</button>
+        <button class="btn" id="next">Save & Next →</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h3>Question Palette</h3>
+      <p class="muted">Select a number to move to that question.</p>
+      <div class="numbers" id="palette"></div>
+      <div class="legend">
+        <div>🟢 Answered</div>
+        <div>🟣 Marked for review</div>
+        <div>⬛ Not answered</div>
+        <div>🔵 Current question</div>
+      </div>
+      <hr style="border-color:#293653;margin:20px 0">
+      <p id="answeredCount">Answered: 0 / 5</p>
+      <button class="btn danger" style="width:100%" id="submit">Submit Test</button>
+    </aside>
+  </main>
+
+  <script>
+    const questions=[
+      {subject:"Physics",text:"Which of the following is the SI unit of force?",options:["Joule","Newton","Watt","Pascal"],answer:1,explanation:"The SI unit of force is the Newton (N)."},
+      {subject:"Physics",text:"Which quantity is a scalar quantity?",options:["Velocity","Displacement","Speed","Force"],answer:2,explanation:"Speed has magnitude only, so it is a scalar."},
+      {subject:"Chemistry",text:"The atomic number of an element represents the number of:",options:["Neutrons","Protons","Protons and neutrons","Shells"],answer:1,explanation:"Atomic number equals the number of protons in the nucleus."},
+      {subject:"Chemistry",text:"Which of the following is the chemical formula of water?",options:["CO₂","O₂","H₂O","NaCl"],answer:2,explanation:"Water contains two hydrogen atoms and one oxygen atom."},
+      {subject:"Mathematics",text:"What is the value of 2 + 3 × 4?",options:["20","14","24","10"],answer:1,explanation:"Multiplication is performed before addition: 2 + 12 = 14."}
+    ];
+
+    const params=new URLSearchParams(location.search);
+    const testId=params.get("test")||"foundation-01";
+    const exam=params.get("exam")||"jee-main";
+    let current=0;
+    let remaining=600;
+    let answers=Array(questions.length).fill(null);
+    let marked=Array(questions.length).fill(false);
+    let submitted=false;
+
+    const $=id=>document.getElementById(id);
+    function render(){
+      const q=questions[current];
+      $("questionCount").textContent=`Question ${current+1} of ${questions.length}`;
+      $("progressBar").style.width=((current+1)/questions.length*100)+"%";
+      $("subject").textContent=q.subject;
+      $("questionText").textContent=q.text;
+      $("options").innerHTML=q.options.map((option,i)=>`
+        <label class="option">
+          <input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""}>
+          <span>${String.fromCharCode(65+i)}. ${option}</span>
+        </label>`).join("");
+      document.querySelectorAll('input[name="answer"]').forEach(input=>{
+        input.addEventListener("change",()=>{answers[current]=Number(input.value);renderPalette();});
+      });
+      $("previous").disabled=current===0;
+      $("previous").style.opacity=current===0?".45":"1";
+      $("mark").textContent=marked[current]?"Remove Review Mark":"Mark for Review";
+      renderPalette();
+    }
+    function renderPalette(){
+      $("palette").innerHTML=questions.map((q,i)=>`
+        <button class="num ${i===current?"current":""} ${answers[i]!==null?"answered":""} ${marked[i]?"marked":""}" data-index="${i}">${i+1}</button>
+      `).join("");
+      document.querySelectorAll(".num").forEach(button=>button.addEventListener("click",()=>{
+        current=Number(button.dataset.index);render();
+      }));
+      $("answeredCount").textContent=`Answered: ${answers.filter(a=>a!==null).length} / ${questions.length}`;
+    }
+    $("previous").addEventListener("click",()=>{if(current>0){current--;render();}});
+    $("next").addEventListener("click",()=>{if(current<questions.length-1){current++;render();}});
+    $("mark").addEventListener("click",()=>{marked[current]=!marked[current];render();});
+    function submitTest(auto=false){
+      if(submitted)return;
+      const unanswered=answers.filter(a=>a===null).length;
+      if(!auto&&!confirm(`You have ${unanswered} unanswered question(s). Submit your test?`))return;
+      submitted=true;
+      const correct=answers.reduce((total,a,i)=>total+(a===questions[i].answer?1:0),0);
+      const attempt={
+        id:Date.now(),testId,exam,mode:"demo",date:new Date().toISOString(),
+        totalQuestions:questions.length,correct,wrong:answers.filter((a,i)=>a!==null&&a!==questions[i].answer).length,
+        unanswered,score:correct*4,maxScore:questions.length*4,
+        answers,marked,questions,remainingSeconds:remaining
+      };
+      try{
+        localStorage.setItem("learnovaCurrentAttempt",JSON.stringify(attempt));
+        const history=JSON.parse(localStorage.getItem("learnovaTests")||"[]");
+        history.unshift({name:"Foundation Practice Test",score:attempt.score,date:attempt.date,attemptId:attempt.id});
+        localStorage.setItem("learnovaTests",JSON.stringify(history));
+      }catch(e){alert("Could not save this attempt in your browser.");}
+      location.href="test-result.html";
+    }
+    $("submit").addEventListener("click",()=>submitTest(false));
+    function updateTimer(){
+      const mins=Math.floor(remaining/60);
+      const secs=remaining%60;
+      $("timer").textContent=`Time: ${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+      if(remaining<=0){submitTest(true);return;}
+      remaining--;
+    }
+    render();
+    updateTimer();
+    const timerId=setInterval(()=>{
+      if(submitted){clearInterval(timerId);return;}
+      updateTimer();
+    },1000);
+  </script>
+</body>
+</html>
