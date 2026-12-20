@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Result | LEARNOVA.AI</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#080d1b;color:#f4f6ff}.wrap{max-width:850px;margin:auto;padding:25px}.nav{padding:17px 24px;border-bottom:1px solid #293653;display:flex;justify-content:space-between}.brand{font-weight:800;font-size:21px;color:#8c9cff;text-decoration:none}.brand span{color:#35d9e8}.muted{color:#aab4cf;line-height:1.7}.card{background:#111a2e;border:1px solid #293653;border-radius:18px;padding:25px;margin:18px 0}.score{text-align:center;padding:35px}.score strong{font-size:58px;color:#7ee8f1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.stat{background:#202d49;border-radius:12px;padding:17px;text-align:center}.stat strong{font-size:26px;display:block;margin-bottom:8px}.btn{display:inline-block;background:linear-gradient(110deg,#596cff,#8a5cf6);padding:12px 17px;border-radius:10px;text-decoration:none;color:white;font-weight:bold;margin:8px 8px 0 0}
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">LEARNOVA<span>.AI</span></a><a href="test-series.html" style="color:#7ee8f1">Test Series</a></nav>
+  <main class="wrap">
+    <section class="card score">
+      <p class="muted">YOUR TEST PERFORMANCE</p>
+      <h1 id="title">Test Result</h1>
+      <strong id="score">--</strong>
+      <p class="muted" id="percentage">Score loading...</p>
+    </section>
+    <section class="grid">
+      <div class="stat"><strong id="correct">0</strong><span class="muted">Correct</span></div>
+      <div class="stat"><strong id="wrong">0</strong><span class="muted">Incorrect</span></div>
+      <div class="stat"><strong id="unanswered">0</strong><span class="muted">Unanswered</span></div>
+      <div class="stat"><strong id="total">0</strong><span class="muted">Total Questions</span></div>
+    </section>
+    <section class="card">
+      <h2>What's next?</h2>
+      <p class="muted">Review every answer, understand your mistakes and identify the topics that need more practice.</p>
+      <a class="btn" href="test-analysis.html">View Detailed Analysis →</a>
+      <a class="btn" href="mock-tests.html">Try Another Test</a>
+    </section>
+    <p class="muted">This is a browser-stored demonstration result, not an official examination score.</p>
+  </main>
+  <script>
+    let attempt=null;
+    try{attempt=JSON.parse(localStorage.getItem("learnovaCurrentAttempt")||"null");}catch(e){}
+    if(!attempt){
+      document.getElementById("title").textContent="No Test Result Found";
+      document.getElementById("percentage").textContent="Please attempt a test first.";
+    }else{
+      const percent=attempt.maxScore?Math.round(attempt.score/attempt.maxScore*100):0;
+      document.getElementById("title").textContent="Foundation Practice Test";
+      document.getElementById("score").textContent=attempt.score+" / "+attempt.maxScore;
+      document.getElementById("percentage").textContent=percent+"% score • "+new Date(attempt.date).toLocaleString();
+      document.getElementById("correct").textContent=attempt.correct;
+      document.getElementById("wrong").textContent=attempt.wrong;
+      document.getElementById("unanswered").textContent=attempt.unanswered;
+      document.getElementById("total").textContent=attempt.totalQuestions;
+    }
+  </script>
+</body>
+</html>
