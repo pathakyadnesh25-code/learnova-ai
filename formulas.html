@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formula Sheets | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .formula-card{padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.04)}
+    .formula{font-size:20px;font-weight:700;padding:17px;border-radius:10px;background:rgba(125,105,255,.12);overflow-wrap:anywhere}
+    .formula-tools{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}
+    .formula-search{width:100%;padding:13px;border-radius:10px;background:#171d30;color:inherit;border:1px solid rgba(255,255,255,.2);margin:18px 0}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="chapter-learning.html">Chapter hub</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">QUICK REVISION TOOL</span>
+    <h1>Formula <span style="color:#8b7cff">sheets.</span></h1>
+    <p id="formulaSubtitle">Find important formulas and revise them quickly.</p>
+    <span class="tag" id="formulaChapter">Chapter formulas</span>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <input class="formula-search" type="search" id="formulaSearch" placeholder="Search formula or keyword...">
+    <div class="grid" id="formulaGrid">
+      <article class="formula-card" data-search="speed distance time">
+        <span class="tag">Basic relation</span>
+        <h3>Speed</h3>
+        <div class="formula">Speed = Distance / Time</div>
+        <p>SI unit: metre per second (m/s).</p>
+        <div class="formula-tools"><small>Physics</small><button class="btn btn-outline copy-formula" data-formula="Speed = Distance / Time">Copy formula</button></div>
+      </article>
+
+      <article class="formula-card" data-search="velocity displacement time">
+        <span class="tag">Basic relation</span>
+        <h3>Average velocity</h3>
+        <div class="formula">Average velocity = Displacement / Total time</div>
+        <p>SI unit: metre per second (m/s).</p>
+        <div class="formula-tools"><small>Physics</small><button class="btn btn-outline copy-formula" data-formula="Average velocity = Displacement / Total time">Copy formula</button></div>
+      </article>
+
+      <article class="formula-card" data-search="acceleration velocity time">
+        <span class="tag">Basic relation</span>
+        <h3>Acceleration</h3>
+        <div class="formula">a = (v - u) / t</div>
+        <p>Change in velocity divided by time taken.</p>
+        <div class="formula-tools"><small>Physics</small><button class="btn btn-outline copy-formula" data-formula="a = (v - u) / t">Copy formula</button></div>
+      </article>
+
+      <article class="formula-card" data-search="dimensional formula velocity speed">
+        <span class="tag">Dimensions</span>
+        <h3>Dimension of velocity</h3>
+        <div class="formula">[v] = [L T⁻¹]</div>
+        <p>L represents length and T represents time.</p>
+        <div class="formula-tools"><small>Physics</small><button class="btn btn-outline copy-formula" data-formula="[v] = [L T^-1]">Copy formula</button></div>
+      </article>
+
+      <article class="formula-card" data-search="density mass volume">
+        <span class="tag">Derived quantity</span>
+        <h3>Density</h3>
+        <div class="formula">ρ = m / V</div>
+        <p>Mass divided by volume. SI unit: kg/m³.</p>
+        <div class="formula-tools"><small>Physics</small><button class="btn btn-outline copy-formula" data-formula="Density = Mass / Volume">Copy formula</button></div>
+      </article>
+
+      <article class="formula-card" data-search="percentage error measurement">
+        <span class="tag">Measurement</span>
+        <h3>Percentage error</h3>
+        <div class="formula">Percentage error = (Absolute error / Measured value) × 100</div>
+        <p>Use consistent units for the quantities.</p>
+        <div class="formula-tools"><small>Physics</small><button class="btn btn-outline copy-formula" data-formula="Percentage error = (Absolute error / Measured value) x 100">Copy formula</button></div>
+      </article>
+    </div>
+    <p id="noFormula" hidden>No matching formulas found.</p>
+    <p id="copyMessage" role="status"></p>
+    <p style="opacity:.7;font-size:13px">Starter formula examples only. The complete chapter-wise formula library will be populated and checked during the content integration stage.</p>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(location.search);
+  const chapter = params.get("chapter") || "Units and Measurements";
+  const subject = params.get("subject") || "Physics";
+  document.getElementById("formulaSubtitle").textContent = chapter + " · " + subject + " formula reference";
+  document.getElementById("formulaChapter").textContent = chapter;
+
+  const cards = Array.from(document.querySelectorAll(".formula-card"));
+  const search = document.getElementById("formulaSearch");
+
+  search.addEventListener("input", function () {
+    const term = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(function (card) {
+      const match = (card.textContent + " " + card.dataset.search).toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    document.getElementById("noFormula").hidden = visible > 0;
+  });
+
+  document.querySelectorAll(".copy-formula").forEach(function (button) {
+    button.addEventListener("click", async function () {
+      const value = button.dataset.formula;
+      try {
+        await navigator.clipboard.writeText(value);
+        document.getElementById("copyMessage").textContent = "Formula copied.";
+      } catch (error) {
+        document.getElementById("copyMessage").textContent = "Copy is unavailable in this browser. Select the formula and copy it manually.";
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
