@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .profile-form input,.profile-form select{width:100%;padding:13px;margin:8px 0 16px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#171d30;color:inherit}
+    .avatar{width:82px;height:82px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#7864ff,#32c8dc);font-size:30px;font-weight:800;margin-bottom:18px}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="student-dashboard.html">Dashboard</a><a href="my-courses.html">My Courses</a><a href="my-progress.html">Progress</a><a href="profile.html">Profile</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="login.html">Login page</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">STUDENT ACCOUNT</span>
+    <h1>My <span style="color:#8b7cff">profile.</span></h1>
+    <p>Manage your personal and examination preferences.</p>
+  </div></section>
+
+  <section class="section"><div class="container grid">
+    <article class="card">
+      <div class="avatar" id="avatar">L</div>
+      <span class="eyebrow">PROFILE OVERVIEW</span>
+      <h2 id="profileName">Student</h2>
+      <p id="profileEmail">Email not added</p>
+      <p id="profileExam">Target examination not selected</p>
+      <p style="font-size:13px;opacity:.7">Profile preview information is stored locally in this browser.</p>
+    </article>
+
+    <article class="card">
+      <span class="eyebrow">EDIT YOUR DETAILS</span>
+      <h2>Personal information</h2>
+      <form class="profile-form" id="profileForm">
+        <label for="name">Full name</label>
+        <input id="name" type="text" maxlength="80" placeholder="Enter your full name" required>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+
+        <label for="mobile">Mobile number</label>
+        <input id="mobile" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number">
+
+        <label for="targetExam">Target examination</label>
+        <select id="targetExam">
+          <option value="">Select examination</option>
+          <option value="jee-main">JEE Main</option>
+          <option value="jee-advanced">JEE Advanced</option>
+          <option value="neet-ug">NEET UG</option>
+          <option value="mht-cet">MHT-CET</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="classLevel">Current class / education level</label>
+        <select id="classLevel">
+          <option value="">Select your level</option>
+          <option>Class 9</option>
+          <option>Class 10</option>
+          <option>Class 11</option>
+          <option>Class 12</option>
+          <option>Dropper</option>
+          <option>College student</option>
+          <option>Other</option>
+        </select>
+
+        <button class="btn btn-primary" type="submit">Save profile</button>
+        <p id="profileMessage" role="status"></p>
+      </form>
+    </article>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const key = "learnovaProfile";
+  const form = document.getElementById("profileForm");
+
+  function readProfile() {
+    try { return JSON.parse(localStorage.getItem(key)) || {}; }
+    catch (e) { return {}; }
+  }
+
+  function displayProfile(profile) {
+    document.getElementById("profileName").textContent = profile.fullName || "Student";
+    document.getElementById("profileEmail").textContent = profile.email || "Email not added";
+    document.getElementById("profileExam").textContent =
+      profile.exam ? "Target: " + profile.exam : "Target examination not selected";
+    document.getElementById("avatar").textContent =
+      (profile.fullName || "L").trim().charAt(0).toUpperCase();
+
+    document.getElementById("name").value = profile.fullName || "";
+    document.getElementById("email").value = profile.email || "";
+    document.getElementById("mobile").value = profile.mobile || "";
+    document.getElementById("targetExam").value = profile.exam || "";
+    document.getElementById("classLevel").value = profile.classLevel || "";
+  }
+
+  displayProfile(readProfile());
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const profile = {
+      ...readProfile(),
+      fullName: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      mobile: document.getElementById("mobile").value.trim(),
+      exam: document.getElementById("targetExam").value,
+      classLevel: document.getElementById("classLevel").value
+    };
+
+    localStorage.setItem(key, JSON.stringify(profile));
+    displayProfile(profile);
+    document.getElementById("profileMessage").textContent =
+      "Your profile preview has been saved on this device.";
+  });
+});
+</script>
+</body>
+</html>
