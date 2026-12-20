@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Questions | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .question-card{padding:25px;border:1px solid rgba(255,255,255,.12);border-radius:17px;background:rgba(255,255,255,.04);margin-bottom:18px}
+    .option{display:flex;align-items:center;gap:12px;padding:13px;margin:9px 0;border:1px solid rgba(255,255,255,.13);border-radius:10px;cursor:pointer}
+    .option:hover{background:rgba(255,255,255,.06)}
+    .option input{accent-color:#8b7cff}
+    .feedback{padding:13px;border-radius:10px;margin-top:13px;background:rgba(125,105,255,.12)}
+    .quiz-progress{height:8px;background:rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:15px 0}
+    .quiz-progress div{height:100%;background:linear-gradient(90deg,#7b61ff,#42d7e8);width:0}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="chapter-learning.html">Chapter hub</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">TEST YOUR UNDERSTANDING</span>
+    <h1>Practice <span style="color:#8b7cff">questions.</span></h1>
+    <p id="practiceSubtitle">Solve questions and learn from every explanation.</p>
+    <span class="tag">Original practice examples</span>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="card" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <strong id="questionCount">Question 1 of 5</strong>
+        <strong id="scoreDisplay">Score: 0</strong>
+      </div>
+      <div class="quiz-progress"><div id="progressFill"></div></div>
+    </div>
+
+    <div id="quizArea">
+      <article class="question-card">
+        <span class="eyebrow" id="questionNumber">QUESTION 01</span>
+        <h2 id="questionText">Loading question...</h2>
+        <div id="options"></div>
+        <p id="feedback" class="feedback" hidden></p>
+        <button class="btn btn-primary" id="checkButton" type="button">Check answer</button>
+        <button class="btn btn-outline" id="nextButton" type="button" hidden>Next question →</button>
+      </article>
+    </div>
+
+    <div class="card" id="resultArea" hidden>
+      <span class="eyebrow">PRACTICE COMPLETED</span>
+      <h2>Your result</h2>
+      <p id="finalScore"></p>
+      <p id="finalMessage"></p>
+      <button class="btn btn-primary" id="retryButton" type="button">Try again</button>
+    </div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(location.search);
+  const chapter = params.get("chapter") || "Units and Measurements";
+  const subject = params.get("subject") || "Physics";
+  document.getElementById("practiceSubtitle").textContent = chapter + " · " + subject + " · Practice set";
+
+  const questions = [
+    {q:"What is the SI unit of length?",o:["Kilogram","Metre","Second","Kelvin"],a:1,e:"The SI base unit of length is the metre (m)."},
+    {q:"Which of the following is a fundamental quantity?",o:["Speed","Force","Mass","Density"],a:2,e:"Mass is one of the seven SI base quantities."},
+    {q:"What is the dimensional formula of velocity?",o:["[LT⁻¹]","[LT⁻²]","[MLT⁻¹]","[M⁰L⁰T⁰]"],a:0,e:"Velocity is displacement divided by time, so its dimension is [LT⁻¹]."},
+    {q:"What is the SI unit of time?",o:["Minute","Hour","Second","Day"],a:2,e:"The SI base unit of time is the second (s)."},
+    {q:"Which instrument is commonly used to measure the diameter of a thin wire accurately?",o:["Metre scale only","Screw gauge","Thermometer","Stopwatch"],a:1,e:"A screw gauge is commonly used for measuring small diameters accurately."}
+  ];
+
+  let index = 0;
+  let score = 0;
+  let answered = false;
+  const options = document.getElementById("options");
+
+  function render() {
+    answered = false;
+    const question = questions[index];
+    document.getElementById("questionCount").textContent = "Question " + (index + 1) + " of " + questions.length;
+    document.getElementById("questionNumber").textContent = "QUESTION " + String(index + 1).padStart(2,"0");
+    document.getElementById("questionText").textContent = question.q;
+    document.getElementById("scoreDisplay").textContent = "Score: " + score;
+    document.getElementById("progressFill").style.width = (index / questions.length * 100) + "%";
+    document.getElementById("feedback").hidden = true;
+    document.getElementById("checkButton").hidden = false;
+    document.getElementById("nextButton").hidden = true;
+    options.innerHTML = "";
+
+    question.o.forEach(function (option, i) {
+      const label = document.createElement("label");
+      label.className = "option";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "answer";
+      input.value = i;
+      const text = document.createElement("span");
+      text.textContent = option;
+      label.append(input, text);
+      options.appendChild(label);
+    });
+  }
+
+  document.getElementById("checkButton").addEventListener("click", function () {
+    if (answered) return;
+    const selected = document.querySelector('input[name="answer"]:checked');
+    const feedback = document.getElementById("feedback");
+
+    if (!selected) {
+      feedback.textContent = "Please select an answer first.";
+      feedback.hidden = false;
+      return;
+    }
+
+    answered = true;
+    const question = questions[index];
+    const correct = Number(selected.value) === question.a;
+    if (correct) score++;
+
+    feedback.textContent = (correct ? "Correct! " : "Not quite. Correct answer: " + question.o[question.a] + ". ") + question.e;
+    feedback.hidden = false;
+    document.getElementById("scoreDisplay").textContent = "Score: " + score;
+    document.getElementById("checkButton").hidden = true;
+    document.getElementById("nextButton").hidden = false;
+    document.querySelectorAll('input[name="answer"]').forEach(input => input.disabled = true);
+  });
+
+  document.getElementById("nextButton").addEventListener("click", function () {
+    index++;
+    if (index < questions.length) {
+      render();
+    } else {
+      document.getElementById("quizArea").hidden = true;
+      document.getElementById("resultArea").hidden = false;
+      document.getElementById("progressFill").style.width = "100%";
+      document.getElementById("finalScore").textContent = score + " out of " + questions.length + " correct (" + Math.round(score / questions.length * 100) + "%).";
+      document.getElementById("finalMessage").textContent =
+        score === questions.length ? "Excellent work! Keep challenging yourself." :
+        score >= 3 ? "Good effort. Revise the concepts you missed." :
+        "Keep practising. Review the notes and try again.";
+
+      try {
+        const key = "learnovaTests";
+        const saved = JSON.parse(localStorage.getItem(key));
+        const tests = Array.isArray(saved) ? saved : [];
+        tests.push({
+          name: chapter + " Practice",
+          score: score + "/" + questions.length,
+          date: new Date().toLocaleDateString("en-IN")
+        });
+        localStorage.setItem(key, JSON.stringify(tests));
+      } catch (e) {}
+    }
+  });
+
+  document.getElementById("retryButton").addEventListener("click", function () {
+    index = 0;
+    score = 0;
+    document.getElementById("quizArea").hidden = false;
+    document.getElementById("resultArea").hidden = true;
+    render();
+  });
+
+  render();
+});
+</script>
+</body>
+</html>
