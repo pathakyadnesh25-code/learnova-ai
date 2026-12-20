@@ -4,26 +4,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#080512">
   <title>Student Login | LEARNOVA.AI</title>
+
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/app.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="script.js" defer></script>
+
   <style>
     .auth-wrap{max-width:480px;margin:50px auto;padding:0 18px}
-    .auth-card{padding:34px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.045)}
-    .auth-card input{width:100%;margin:8px 0 18px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.06);color:inherit}
+    .auth-card{padding:34px;border:1px solid rgba(168,85,247,.28);border-radius:22px;background:rgba(255,255,255,.045);box-shadow:0 15px 55px rgba(112,56,216,.12)}
+    .auth-card input:not([type=checkbox]){box-sizing:border-box;width:100%;margin:8px 0 18px;padding:14px;border:1px solid rgba(196,167,255,.25);border-radius:10px;background:#17102b;color:#fff}
+    .auth-card input::placeholder{color:#a99dbb}
     .auth-card label{font-size:14px}
-    .auth-card button{width:100%}
-    .auth-note{font-size:13px;opacity:.7;line-height:1.6}
+    .auth-card button[type=submit]{width:100%}
+    .auth-note{font-size:13px;opacity:.78;line-height:1.6}
+    #loginMessage{margin-top:14px}
+    .auth-message-error{color:#ff8b9a}
+    .auth-message-success{color:#7ef0c1}
+    .auth-card a{color:#c4a7ff}
   </style>
 </head>
+
 <body>
 <header class="topbar">
   <div class="container navbar">
     <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
-    <nav class="nav-links"><a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="pricing.html">Pricing</a></nav>
-    <div class="nav-actions"><a class="btn btn-outline" href="signup.html">Create account</a></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="examinations.html">Examinations</a>
+      <a href="courses.html">Courses</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="signup.html">Create account</a>
+    </div>
     <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
   </div>
 </header>
@@ -37,42 +54,40 @@
 
     <form id="loginForm">
       <label for="email">Email address</label>
-      <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <input id="email" name="email" type="email"
+        placeholder="you@example.com"
+        autocomplete="email" required>
 
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+      <input id="password" name="password" type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password" required>
 
       <label style="display:flex;align-items:center;gap:9px;margin-bottom:18px">
-        <input type="checkbox" id="showPassword" style="width:auto;margin:0"> Show password
+        <input type="checkbox" id="showPassword" style="width:auto;margin:0">
+        Show password
       </label>
 
-      <button class="btn btn-primary" type="submit">Log in</button>
+      <button class="btn btn-primary" id="loginButton" type="submit">
+        Log in
+      </button>
+
       <p id="loginMessage" role="status" aria-live="polite" class="auth-note"></p>
     </form>
 
-    <p style="margin-top:20px">New to LEARNOVA.AI? <a href="signup.html">Create an account</a></p>
-    <p class="auth-note">Secure account login will be enabled after Supabase authentication is connected. This page does not verify passwords yet.</p>
+    <p style="margin-top:20px">
+      New to LEARNOVA.AI? <a href="signup.html">Create an account</a>
+    </p>
+    <p class="auth-note">
+      Login is secured through Supabase Authentication.
+    </p>
   </section>
 </main>
 
-<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("loginForm");
-  const password = document.getElementById("password");
-  const show = document.getElementById("showPassword");
-  const message = document.getElementById("loginMessage");
-
-  show.addEventListener("change", function () {
-    password.type = show.checked ? "text" : "password";
-  });
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    message.textContent = "The login interface is ready. Real account verification will be activated after Supabase authentication is connected.";
-  });
-});
-</script>
+<footer class="footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> LEARNOVA.AI. A new era of learning.</p>
+  </div>
+</footer>
 </body>
 </html>
