@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Analysis | LEARNOVA.AI</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#080d1b;color:#f4f6ff}.wrap{max-width:950px;margin:auto;padding:24px}.nav{padding:17px 24px;border-bottom:1px solid #293653;display:flex;justify-content:space-between}.brand{font-weight:800;font-size:21px;color:#8c9cff;text-decoration:none}.brand span{color:#35d9e8}.muted{color:#aab4cf;line-height:1.7}.card{background:#111a2e;border:1px solid #293653;border-radius:16px;padding:20px;margin:15px 0}.correct{border-left:4px solid #35c99b}.wrong{border-left:4px solid #f06c7b}.unanswered{border-left:4px solid #d6a84d}.answer{padding:10px;background:#202d49;border-radius:9px;margin:8px 0}.good{color:#5be0ae}.bad{color:#ff8995}.btn{display:inline-block;background:linear-gradient(110deg,#596cff,#8a5cf6);padding:12px 17px;border-radius:10px;text-decoration:none;color:white;font-weight:bold;margin-top:12px}
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">LEARNOVA<span>.AI</span></a><a href="test-result.html" style="color:#7ee8f1">← Result</a></nav>
+  <main class="wrap">
+    <h1>Detailed Test Analysis</h1>
+    <p class="muted">Understand your performance and learn from every question.</p>
+    <section class="card">
+      <h2>Performance Summary</h2>
+      <p id="summary" class="muted">Loading your test analysis...</p>
+      <div id="subjectSummary"></div>
+    </section>
+    <h2>Question-wise Review</h2>
+    <div id="review"></div>
+    <a class="btn" href="mock-tests.html">Attempt Another Test</a>
+  </main>
+  <script>
+    let attempt=null;
+    try{attempt=JSON.parse(localStorage.getItem("learnovaCurrentAttempt")||"null");}catch(e){}
+    const review=document.getElementById("review");
+    if(!attempt||!Array.isArray(attempt.questions)||!Array.isArray(attempt.answers)){
+      document.getElementById("summary").textContent="No completed test attempt was found. Please attempt a test first.";
+    }else{
+      const percent=attempt.maxScore?Math.round(attempt.score/attempt.maxScore*100):0;
+      document.getElementById("summary").textContent=
+        `You scored ${attempt.score} out of ${attempt.maxScore} (${percent}%). Correct: ${attempt.correct}, Incorrect: ${attempt.wrong}, Unanswered: ${attempt.unanswered}.`;
+
+      const subjectStats={};
+      attempt.questions.forEach((q,i)=>{
+        const subject=q.subject||"Other";
+        if(!subjectStats[subject])subjectStats[subject]={total:0,correct:0};
+        subjectStats[subject].total++;
+        if(attempt.answers[i]===q.answer)subjectStats[subject].correct++;
+      });
+      document.getElementById("subjectSummary").innerHTML=Object.entries(subjectStats).map(([subject,s])=>
+        `<div class="answer"><strong>${subject}</strong>: ${s.correct} correct out of ${s.total}</div>`
+      ).join("");
+
+      review.innerHTML=attempt.questions.map((q,i)=>{
+        const chosen=attempt.answers[i];
+        const isCorrect=chosen===q.answer;
+        const status=chosen===null?"Unanswered":isCorrect?"Correct":"Incorrect";
+        const cls=chosen===null?"unanswered":isCorrect?"correct":"wrong";
+        const chosenText=chosen===null?"Not answered":q.options[chosen];
+        return `
+          <article class="card ${cls}">
+            <p class="muted">Question ${i+1} • ${q.subject||"General"} • ${status}</p>
+            <h3>${q.text}</h3>
+            <div class="answer">Your answer: <strong>${chosenText}</strong></div>
+            <div class="answer">Correct answer: <strong class="good">${q.options[q.answer]}</strong></div>
+            <p class="muted"><strong>Explanation:</strong> ${q.explanation||"Explanation not available."}</p>
+            ${attempt.marked&&attempt.marked[i]?'<p class="muted">Marked for review</p>':""}
+          </article>`;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
