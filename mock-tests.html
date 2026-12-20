@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Tests | LEARNOVA.AI</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#080d1b;color:#f4f6ff}a{color:inherit;text-decoration:none}.wrap{max-width:1050px;margin:auto;padding:24px}.nav{padding:17px 24px;border-bottom:1px solid #27314b;display:flex;justify-content:space-between}.brand{font-size:22px;font-weight:800;color:#8c9cff}.brand span{color:#35d9e8}.muted{color:#aab4cf;line-height:1.7}.hero{padding:38px 0}.tag{color:#42dbea;text-transform:uppercase;letter-spacing:2px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card{background:#111a2e;border:1px solid #293653;border-radius:17px;padding:22px}.pill{display:inline-block;background:#202d49;color:#7ee8f1;padding:6px 10px;border-radius:20px;font-size:12px}.btn{display:inline-block;background:linear-gradient(110deg,#596cff,#8a5cf6);padding:12px 17px;border-radius:10px;font-weight:bold;margin-top:10px}.back{color:#7ee8f1}.notice{border:1px solid #65532a;background:#292315;padding:14px;border-radius:12px;color:#f2d99a;margin:20px 0}
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">LEARNOVA<span>.AI</span></a><a href="test-series.html">← Test Series</a></nav>
+  <main class="wrap">
+    <section class="hero">
+      <div class="tag">Choose your assessment</div>
+      <h1 id="heading">Available Mock Tests</h1>
+      <p class="muted">Select a test to view its instructions and begin your attempt.</p>
+    </section>
+
+    <div class="notice">Demo version: These are sample assessments for testing the website flow. They are not official examination papers or a complete exam simulation.</div>
+
+    <section class="grid">
+      <article class="card">
+        <span class="pill">Demo Test 01</span>
+        <h2>Foundation Practice Test</h2>
+        <p class="muted">5 sample questions • 10 minutes • 4 marks per correct answer</p>
+        <a class="btn start" href="test-instructions.html?test=foundation-01">View Instructions</a>
+      </article>
+      <article class="card">
+        <span class="pill">Demo Test 02</span>
+        <h2>Concept Check Test</h2>
+        <p class="muted">Sample test slot reserved for the next question set.</p>
+        <span class="muted">Coming soon</span>
+      </article>
+      <article class="card">
+        <span class="pill">Full-Length Test</span>
+        <h2>Complete Mock Examination</h2>
+        <p class="muted">Full syllabus question bank and exam pattern integration will be added later.</p>
+        <span class="muted">Coming soon</span>
+      </article>
+    </section>
+  </main>
+  <script>
+    const examNames={"jee-main":"JEE Main","jee-advanced":"JEE Advanced","neet-ug":"NEET UG","mht-cet":"MHT-CET"};
+    const exam=new URLSearchParams(location.search).get("exam")||"jee-main";
+    document.getElementById("heading").textContent=(examNames[exam]||"Examination")+" Mock Tests";
+    document.querySelectorAll(".start").forEach(link=>link.href+="&exam="+encodeURIComponent(exam));
+  </script>
+</body>
+</html>
