@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Subscription | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .plan-panel{padding:28px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:rgba(255,255,255,.045)}
+    .plan-price{font-size:38px;font-weight:750;margin:12px 0}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="student-dashboard.html">Dashboard</a><a href="my-courses.html">My Courses</a><a href="my-progress.html">Progress</a><a href="my-subscription.html">Subscription</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="profile.html">Profile</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">MEMBERSHIP AND BILLING</span>
+    <h1>My <span style="color:#8b7cff">subscription.</span></h1>
+    <p>View your current access information and explore available membership plans.</p>
+  </div></section>
+
+  <section class="section"><div class="container grid">
+    <article class="plan-panel">
+      <span class="tag">Current access</span>
+      <h2 id="currentPlan">Free plan</h2>
+      <div class="plan-price" id="currentPrice">₹0</div>
+      <p id="planStatus">You are viewing the free-access preview.</p>
+      <p id="planExpiry">No subscription expiry information available.</p>
+      <a class="btn btn-primary" href="pricing.html">Explore plans</a>
+    </article>
+
+    <article class="card">
+      <span class="eyebrow">SUBSCRIPTION INFORMATION</span>
+      <h2>Manage your access</h2>
+      <p>Paid subscription activation, renewals, invoices and payment history will be available after the billing system is implemented.</p>
+      <ul>
+        <li>View available plans</li>
+        <li>Check plan benefits</li>
+        <li>Review subscription status</li>
+        <li>Access billing information when enabled</li>
+      </ul>
+      <a class="btn btn-outline" href="contact.html">Get support</a>
+    </article>
+  </div></section>
+
+  <section class="section"><div class="container card">
+    <h2>Choose your next plan</h2>
+    <p>Compare the proposed weekly, monthly, three-month, six-month and yearly plans.</p>
+    <a class="btn btn-primary" href="pricing.html">View pricing</a>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  let subscription = null;
+
+  try {
+    subscription = JSON.parse(localStorage.getItem("learnovaSubscription"));
+  } catch (e) {}
+
+  if (subscription && subscription.plan) {
+    document.getElementById("currentPlan").textContent = subscription.plan;
+    document.getElementById("currentPrice").textContent =
+      subscription.price ? "₹" + subscription.price : "Plan details";
+    document.getElementById("planStatus").textContent =
+      subscription.status || "Subscription information saved locally.";
+    document.getElementById("planExpiry").textContent =
+      subscription.expiry ? "Expiry: " + subscription.expiry : "Expiry date not available.";
+  }
+});
+</script>
+</body>
+</html>
