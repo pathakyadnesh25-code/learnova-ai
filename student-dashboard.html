@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Student Dashboard | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+    .dash-stat{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:17px;background:rgba(255,255,255,.045)}
+    .dash-stat strong{display:block;font-size:30px;margin:8px 0}
+    .dash-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+    .progress-track{height:9px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7b61ff,#42d7e8);border-radius:20px}
+    @media(max-width:760px){.dash-layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container navbar">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+    <nav class="nav-links"><a href="student-dashboard.html">Dashboard</a><a href="my-courses.html">My Courses</a><a href="my-progress.html">Progress</a><a href="study-planner.html">Study Planner</a></nav>
+    <div class="nav-actions"><a class="btn btn-outline" href="profile.html">My Profile</a></div>
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">STUDENT WORKSPACE</span>
+      <h1>Welcome to your <span style="color:#8b7cff">dashboard.</span></h1>
+      <p>Your learning journey, organised in one place.</p>
+      <p id="dashboardDate"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="dash-grid">
+        <article class="dash-stat"><span>📚</span><p>My courses</p><strong id="courseCount">0</strong><a href="my-courses.html">View courses →</a></article>
+        <article class="dash-stat"><span>⏱️</span><p>Study time today</p><strong id="studyTime">0 min</strong><a href="my-progress.html">View progress →</a></article>
+        <article class="dash-stat"><span>📝</span><p>Tests attempted</p><strong id="testCount">0</strong><a href="my-tests.html">View tests →</a></article>
+        <article class="dash-stat"><span>🔖</span><p>Bookmarks</p><strong id="bookmarkCount">0</strong><a href="bookmarks.html">View bookmarks →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container dash-layout">
+      <div class="card">
+        <span class="eyebrow">YOUR LEARNING</span>
+        <h2>Continue learning</h2>
+        <p>Choose an examination to explore subjects and chapters.</p>
+        <div class="grid">
+          <article class="card"><h3>JEE Main</h3><p>Physics, Chemistry and Mathematics</p><a href="subjects.html?exam=jee-main">Open course →</a></article>
+          <article class="card"><h3>JEE Advanced</h3><p>Advanced engineering preparation</p><a href="subjects.html?exam=jee-advanced">Open course →</a></article>
+          <article class="card"><h3>NEET UG</h3><p>Biology, Physics and Chemistry</p><a href="subjects.html?exam=neet-ug">Open course →</a></article>
+          <article class="card"><h3>MHT-CET</h3><p>PCM and PCB preparation</p><a href="subjects.html?exam=mht-cet">Open course →</a></article>
+        </div>
+      </div>
+
+      <div>
+        <article class="card">
+          <span class="eyebrow">DAILY GOAL</span>
+          <h2>Study target</h2>
+          <p>Set a daily target in your study planner and track your consistency.</p>
+          <div class="progress-track"><div class="progress-fill" id="goalProgress"></div></div>
+          <p id="goalText">No study goal recorded yet.</p>
+          <a class="btn btn-primary" href="study-planner.html">Open planner</a>
+        </article>
+        <article class="card" style="margin-top:18px">
+          <span class="eyebrow">QUICK LINKS</span>
+          <h3>Study tools</h3>
+          <p><a href="practice.html">✍️ Practice questions</a></p>
+          <p><a href="pyq.html">📜 Previous-year questions</a></p>
+          <p><a href="formulas.html">🧮 Formula sheets</a></p>
+          <p><a href="mock-tests.html">📝 Mock tests</a></p>
+          <p><a href="revision.html">🔁 Revision centre</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const store = (key, fallback) => {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value ?? fallback;
+    } catch (error) {
+      return fallback;
+    }
+  };
+
+  const profile = store("learnovaProfile", {});
+  const bookmarks = store("learnovaBookmarks", []);
+  const tests = store("learnovaTests", []);
+  const plan = store("learnovaStudyPlan", {});
+  const minutes = Number(store("learnovaStudyMinutesToday", 0)) || 0;
+
+  if (profile.fullName) {
+    document.querySelector(".page-hero h1").textContent = "Welcome, " + profile.fullName + "!";
+  }
+
+  document.getElementById("dashboardDate").textContent =
+    new Date().toLocaleDateString("en-IN", {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+  document.getElementById("bookmarkCount").textContent = Array.isArray(bookmarks) ? bookmarks.length : 0;
+  document.getElementById("testCount").textContent = Array.isArray(tests) ? tests.length : 0;
+  document.getElementById("studyTime").textContent =
+    minutes >= 60 ? Math.floor(minutes / 60) + " hr " + (minutes % 60) + " min" : minutes + " min";
+
+  const goal = Number(plan.dailyGoal) || 0;
+  const progress = goal ? Math.min(100, minutes / goal * 100) : 0;
+  document.getElementById("goalProgress").style.width = progress + "%";
+  document.getElementById("goalText").textContent =
+    goal ? minutes + " of " + goal + " minutes completed today." : "Set your daily target in the study planner.";
+
+  document.getElementById("courseCount").textContent =
+    Array.isArray(profile.courses) ? profile.courses.length : 0;
+});
+</script>
+</body>
+</html>
