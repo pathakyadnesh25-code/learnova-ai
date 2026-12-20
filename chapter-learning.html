@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter Learning | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .resource-card{padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.04);transition:.2s}
+    .resource-card:hover{transform:translateY(-4px);border-color:#8170ff}
+    .resource-card .icon-box{font-size:26px}
+    .chapter-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="subjects.html">Subjects</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow" id="chapterExam">CHAPTER LEARNING HUB</span>
+    <h1 id="chapterTitle">Start learning <span style="color:#8b7cff">today.</span></h1>
+    <p id="chapterSubtitle">Everything you need to understand and practise this chapter.</p>
+    <div class="chapter-meta">
+      <span class="tag" id="subjectTag">Subject</span>
+      <span class="tag">Learn at your own pace</span>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="section-heading"><h2>Your chapter resources</h2><p>Choose a learning activity to continue.</p></div>
+    <div class="grid" id="resourceGrid">
+      <article class="resource-card"><div class="icon-box">📖</div><h3>Study Notes</h3><p>Understand important concepts with structured explanations.</p><a class="btn btn-primary resource-link" data-page="notes.html">Open notes →</a></article>
+      <article class="resource-card"><div class="icon-box">🧮</div><h3>Formula Sheets</h3><p>Review important formulas and their applications.</p><a class="btn btn-primary resource-link" data-page="formulas.html">View formulas →</a></article>
+      <article class="resource-card"><div class="icon-box">✍️</div><h3>Practice Questions</h3><p>Test your understanding with chapter-based questions.</p><a class="btn btn-primary resource-link" data-page="practice.html">Start practice →</a></article>
+      <article class="resource-card"><div class="icon-box">📜</div><h3>Previous Year Questions</h3><p>Prepare with verified examination questions when available.</p><a class="btn btn-primary resource-link" data-page="pyq.html">Explore PYQs →</a></article>
+      <article class="resource-card"><div class="icon-box">🎥</div><h3>Video Lessons</h3><p>Use video lessons to strengthen your understanding.</p><a class="btn btn-primary resource-link" data-page="videos.html">Watch lessons →</a></article>
+      <article class="resource-card"><div class="icon-box">🔁</div><h3>Quick Revision</h3><p>Revise the key ideas and check your preparation.</p><a class="btn btn-primary resource-link" data-page="revision.html">Revise now →</a></article>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container card">
+    <span class="eyebrow">YOUR NEXT STEP</span>
+    <h2>Learn, practise, improve.</h2>
+    <p>Complete the notes first, revise the formulas and then attempt practice questions to strengthen your understanding.</p>
+    <a class="btn btn-outline" id="backToChapters" href="chapters.html">← Back to chapters</a>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(location.search);
+  const exam = params.get("exam") || "jee-main";
+  const subject = params.get("subject") || "physics";
+  const chapter = params.get("chapter") || "Select a chapter";
+  const examNames = {"jee-main":"JEE Main","jee-advanced":"JEE Advanced","neet-ug":"NEET UG","mht-cet":"MHT-CET"};
+
+  document.getElementById("chapterExam").textContent = examNames[exam] || "LEARNOVA.AI";
+  document.getElementById("chapterTitle").textContent = chapter;
+  document.getElementById("chapterSubtitle").textContent =
+    "Explore " + chapter + " through notes, formulas, questions, videos and revision.";
+  document.getElementById("subjectTag").textContent =
+    subject.charAt(0).toUpperCase() + subject.slice(1);
+
+  document.querySelectorAll(".resource-link").forEach(function (link) {
+    const page = link.dataset.page;
+    link.href = page + "?exam=" + encodeURIComponent(exam) +
+      "&subject=" + encodeURIComponent(subject) +
+      "&chapter=" + encodeURIComponent(chapter);
+  });
+
+  document.getElementById("backToChapters").href =
+    "chapters.html?exam=" + encodeURIComponent(exam) +
+    "&subject=" + encodeURIComponent(subject);
+});
+</script>
+</body>
+</html>
