@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapters | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .chapter-row{display:flex;align-items:center;gap:15px;padding:19px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.035);margin-bottom:12px}
+    .chapter-number{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:rgba(125,105,255,.17);font-weight:700}
+    .chapter-info{flex:1;min-width:0}
+    .chapter-info p{margin:5px 0 0;opacity:.7;font-size:13px}
+    .chapter-row a{white-space:nowrap}
+    .filter-input{width:100%;padding:13px;border-radius:10px;background:#171d30;color:inherit;border:1px solid rgba(255,255,255,.2);margin-bottom:20px}
+    @media(max-width:560px){.chapter-row{align-items:flex-start;flex-wrap:wrap}.chapter-row a{margin-left:57px}}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="subjects.html">All subjects</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow" id="examLabel">LEARNING CHAPTERS</span>
+    <h1 id="subjectTitle">Explore <span style="color:#8b7cff">chapters.</span></h1>
+    <p>Select a chapter to open notes, formulas, practice and revision resources.</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <input class="filter-input" id="chapterSearch" type="search" placeholder="Search chapters...">
+    <p id="chapterCount"></p>
+    <div id="chapterList"></div>
+    <p id="emptyMessage" hidden>No matching chapters found.</p>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(location.search);
+  const exam = params.get("exam") || "jee-main";
+  const subject = (params.get("subject") || "physics").toLowerCase();
+
+  const chapterData = {
+    physics: [
+      "Units and Measurements","Motion in a Straight Line","Motion in a Plane",
+      "Laws of Motion","Work, Energy and Power","System of Particles and Rotational Motion",
+      "Gravitation","Mechanical Properties of Solids","Mechanical Properties of Fluids",
+      "Thermal Properties of Matter","Thermodynamics","Kinetic Theory",
+      "Oscillations","Waves","Electrostatics","Current Electricity",
+      "Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction",
+      "Alternating Current","Electromagnetic Waves","Ray Optics",
+      "Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"
+    ],
+    chemistry: [
+      "Some Basic Concepts of Chemistry","Structure of Atom","Classification of Elements",
+      "Chemical Bonding","Chemical Thermodynamics","Solutions","Equilibrium",
+      "Redox Reactions","Electrochemistry","Chemical Kinetics","Periodic Table",
+      "p-Block Elements","d- and f-Block Elements","Coordination Compounds",
+      "Organic Chemistry: Basic Principles","Hydrocarbons","Haloalkanes and Haloarenes",
+      "Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids",
+      "Amines","Biomolecules"
+    ],
+    mathematics: [
+      "Sets","Relations and Functions","Trigonometric Functions","Complex Numbers",
+      "Quadratic Equations","Permutations and Combinations","Binomial Theorem",
+      "Sequences and Series","Straight Lines","Conic Sections","Limits and Derivatives",
+      "Continuity and Differentiability","Applications of Derivatives","Integrals",
+      "Applications of Integrals","Differential Equations","Matrices","Determinants",
+      "Vector Algebra","Three Dimensional Geometry","Probability","Statistics"
+    ],
+    biology: [
+      "The Living World","Biological Classification","Plant Kingdom","Animal Kingdom",
+      "Morphology of Flowering Plants","Anatomy of Flowering Plants","Structural Organisation in Animals",
+      "Cell: The Unit of Life","Biomolecules","Cell Cycle and Cell Division",
+      "Photosynthesis in Higher Plants","Respiration in Plants","Plant Growth and Development",
+      "Breathing and Exchange of Gases","Body Fluids and Circulation","Excretory Products and their Elimination",
+      "Locomotion and Movement","Neural Control and Coordination","Chemical Coordination and Integration",
+      "Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health",
+      "Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution",
+      "Human Health and Disease","Microbes in Human Welfare","Biotechnology",
+      "Organisms and Populations","Ecosystem","Biodiversity and Conservation"
+    ]
+  };
+
+  const names = { "jee-main":"JEE Main", "jee-advanced":"JEE Advanced", "neet-ug":"NEET UG", "mht-cet":"MHT-CET" };
+  const validSubjects = ["physics","chemistry","mathematics","biology"];
+  const chapters = chapterData[subject] || (validSubjects.includes(subject) ? [] : []);
+  const prettySubject = subject.charAt(0).toUpperCase() + subject.slice(1);
+
+  document.getElementById("examLabel").textContent = names[exam] || "LEARNOVA.AI";
+  document.getElementById("subjectTitle").textContent = prettySubject + " Chapters";
+
+  const list = document.getElementById("chapterList");
+  const search = document.getElementById("chapterSearch");
+
+  function render() {
+    const term = search.value.trim().toLowerCase();
+    const filtered = chapters.filter(name => name.toLowerCase().includes(term));
+    list.innerHTML = "";
+    document.getElementById("chapterCount").textContent = filtered.length + " chapter(s) shown.";
+    document.getElementById("emptyMessage").hidden = filtered.length > 0;
+
+    filtered.forEach(function (name) {
+      const originalIndex = chapters.indexOf(name);
+      const row = document.createElement("article");
+      row.className = "chapter-row";
+
+      const number = document.createElement("div");
+      number.className = "chapter-number";
+      number.textContent = String(originalIndex + 1).padStart(2, "0");
+
+      const info = document.createElement("div");
+      info.className = "chapter-info";
+      const heading = document.createElement("h3");
+      heading.textContent = name;
+      const detail = document.createElement("p");
+      detail.textContent = "Notes · Formulas · Practice · Revision";
+      info.append(heading, detail);
+
+      const link = document.createElement("a");
+      link.className = "btn btn-primary";
+      link.href = "chapter-learning.html?exam=" + encodeURIComponent(exam) +
+        "&subject=" + encodeURIComponent(subject) +
+        "&chapter=" + encodeURIComponent(name);
+      link.textContent = "Open chapter →";
+
+      row.append(number, info, link);
+      list.appendChild(row);
+    });
+  }
+
+  search.addEventListener("input", render);
+  render();
+});
+</script>
+</body>
+</html>
