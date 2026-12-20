@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Courses | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .course-card{padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.04)}
+    .course-card .progress-track{height:8px;background:rgba(255,255,255,.12);border-radius:20px;overflow:hidden}
+    .course-card .progress-fill{height:100%;background:linear-gradient(90deg,#7b61ff,#42d7e8)}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="student-dashboard.html">Dashboard</a><a href="my-courses.html">My Courses</a><a href="my-progress.html">Progress</a><a href="study-planner.html">Study Planner</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="profile.html">Profile</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">YOUR LEARNING LIBRARY</span>
+    <h1>My <span style="color:#8b7cff">courses.</span></h1>
+    <p>Access your selected examination pathways and continue your preparation.</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="section-heading"><h2>Available learning pathways</h2><p>Select a course to explore its subjects and chapters.</p></div>
+    <div class="grid">
+      <article class="course-card"><div class="icon-box">⚛️</div><span class="tag">Engineering</span><h3>JEE Main</h3><p>Physics, Chemistry and Mathematics.</p><div class="progress-track"><div class="progress-fill" style="width:0%"></div></div><p>Progress will appear after learning activity is connected.</p><a class="btn btn-primary" href="subjects.html?exam=jee-main">Continue learning</a></article>
+      <article class="course-card"><div class="icon-box">🚀</div><span class="tag">Advanced</span><h3>JEE Advanced</h3><p>Advanced Physics, Chemistry and Mathematics.</p><div class="progress-track"><div class="progress-fill" style="width:0%"></div></div><p>Progress will appear after learning activity is connected.</p><a class="btn btn-primary" href="subjects.html?exam=jee-advanced">Continue learning</a></article>
+      <article class="course-card"><div class="icon-box">🧬</div><span class="tag">Medical</span><h3>NEET UG</h3><p>Biology, Physics and Chemistry.</p><div class="progress-track"><div class="progress-fill" style="width:0%"></div></div><p>Progress will appear after learning activity is connected.</p><a class="btn btn-primary" href="subjects.html?exam=neet-ug">Continue learning</a></article>
+      <article class="course-card"><div class="icon-box">🎯</div><span class="tag">Maharashtra</span><h3>MHT-CET</h3><p>PCM and PCB preparation pathways.</p><div class="progress-track"><div class="progress-fill" style="width:0%"></div></div><p>Progress will appear after learning activity is connected.</p><a class="btn btn-primary" href="subjects.html?exam=mht-cet">Continue learning</a></article>
+    </div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+</body>
+</html>
