@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Previous Year Questions | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .filter-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.04)}
+    .filter-panel select,.filter-panel input{width:100%;padding:12px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:#171d30;color:inherit;margin-top:7px}
+    .pyq-card{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:15px;margin-top:18px;background:rgba(255,255,255,.035)}
+    .status{display:inline-block;padding:5px 10px;border-radius:20px;background:rgba(125,105,255,.14);font-size:12px}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="chapter-learning.html">Chapter hub</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">EXAMINATION PRACTICE</span>
+    <h1>Previous Year <span style="color:#8b7cff">Questions.</span></h1>
+    <p>Find questions by examination, subject, chapter and year.</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="filter-panel">
+      <div><label for="examFilter">Examination</label><select id="examFilter">
+        <option value="jee-main">JEE Main</option><option value="jee-advanced">JEE Advanced</option>
+        <option value="neet-ug">NEET UG</option><option value="mht-cet">MHT-CET</option>
+      </select></div>
+      <div><label for="subjectFilter">Subject</label><select id="subjectFilter">
+        <option value="physics">Physics</option><option value="chemistry">Chemistry</option>
+        <option value="mathematics">Mathematics</option><option value="biology">Biology</option>
+      </select></div>
+      <div><label for="yearFilter">Year</label><select id="yearFilter">
+        <option value="">All years</option>
+        <option>2026</option><option>2025</option><option>2024</option>
+        <option>2023</option><option>2022</option><option>2021</option>
+      </select></div>
+      <div><label for="chapterFilter">Chapter</label><input id="chapterFilter" type="text" placeholder="Enter chapter name"></div>
+    </div>
+
+    <div class="section-heading" style="margin-top:30px">
+      <h2>Question library</h2>
+      <p id="pyqStatus">Select filters to explore available verified questions.</p>
+    </div>
+
+    <article class="pyq-card">
+      <span class="status">Verified content integration pending</span>
+      <h3 id="selectedTitle">Selected question collection</h3>
+      <p id="selectedDetails">Your selected examination and subject will appear here.</p>
+      <p>Official PYQs will be published here only after their question text, answer, exam year and source have been checked. This prevents practice questions from being mistaken for actual past-paper questions.</p>
+      <a class="btn btn-primary" href="practice.html">Try original practice questions</a>
+    </article>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const exam = document.getElementById("examFilter");
+  const subject = document.getElementById("subjectFilter");
+  const year = document.getElementById("yearFilter");
+  const chapter = document.getElementById("chapterFilter");
+
+  const examNames = {
+    "jee-main":"JEE Main","jee-advanced":"JEE Advanced",
+    "neet-ug":"NEET UG","mht-cet":"MHT-CET"
+  };
+
+  const params = new URLSearchParams(location.search);
+  if (params.has("exam") && exam.querySelector('option[value="' + params.get("exam") + '"]')) exam.value = params.get("exam");
+  if (params.has("subject") && subject.querySelector('option[value="' + params.get("subject") + '"]')) subject.value = params.get("subject");
+  if (params.has("chapter")) chapter.value = params.get("chapter");
+
+  function update() {
+    const examName = examNames[exam.value];
+    const subjectName = subject.options[subject.selectedIndex].text;
+    document.getElementById("selectedTitle").textContent = examName + " · " + subjectName;
+    document.getElementById("selectedDetails").textContent =
+      "Year: " + (year.value || "All years") + " · Chapter: " + (chapter.value.trim() || "All chapters");
+    document.getElementById("pyqStatus").textContent =
+      "Filters selected. Verified PYQ content will appear here when the question library is connected.";
+  }
+
+  [exam,subject,year,chapter].forEach(element => element.addEventListener("change", update));
+  chapter.addEventListener("input", update);
+  update();
+});
+</script>
+</body>
+</html>
