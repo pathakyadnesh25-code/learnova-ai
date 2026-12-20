@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Instructions | LEARNOVA.AI</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#080d1b;color:#f4f6ff}.wrap{max-width:850px;margin:auto;padding:24px}.nav{padding:17px 24px;border-bottom:1px solid #27314b;display:flex;justify-content:space-between}.brand{font-size:22px;font-weight:800;color:#8c9cff;text-decoration:none}.brand span{color:#35d9e8}.muted{color:#aab4cf;line-height:1.7}.card{background:#111a2e;border:1px solid #293653;border-radius:17px;padding:24px;margin:18px 0}.tag{color:#42dbea;text-transform:uppercase;letter-spacing:2px;font-size:13px}.btn{border:0;cursor:pointer;background:linear-gradient(110deg,#596cff,#8a5cf6);padding:13px 20px;border-radius:10px;color:white;font-weight:bold;font-size:15px}.btn:disabled{opacity:.5;cursor:not-allowed}li{margin:12px 0;color:#cbd4e9}.row{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#202d49;border-radius:12px;padding:14px;flex:1;min-width:130px}
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="index.html">LEARNOVA<span>.AI</span></a><a href="mock-tests.html" style="color:#7ee8f1">← Mock Tests</a></nav>
+  <main class="wrap">
+    <p class="tag">Before you begin</p>
+    <h1>Test Instructions</h1>
+    <p class="muted">Read the instructions carefully before starting your assessment.</p>
+
+    <section class="card">
+      <h2 id="testName">Foundation Practice Test</h2>
+      <div class="row">
+        <div class="stat"><strong>Questions</strong><p>5</p></div>
+        <div class="stat"><strong>Duration</strong><p>10 minutes</p></div>
+        <div class="stat"><strong>Maximum marks</strong><p>20</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>General Instructions</h2>
+      <ol>
+        <li>This is a demonstration test containing original sample questions.</li>
+        <li>Each question carries 4 marks for a correct answer.</li>
+        <li>There is no negative marking in this demo test.</li>
+        <li>Select one answer for each question.</li>
+        <li>Use Next and Previous to move between questions.</li>
+        <li>You can mark a question for review and return to it later.</li>
+        <li>Submit your test before the timer reaches zero.</li>
+        <li>Your demonstration result is stored in this browser only.</li>
+      </ol>
+      <p class="muted">This demo does not include proctoring, server-side timing or secure examination controls.</p>
+    </section>
+
+    <section class="card">
+      <label style="display:flex;gap:10px;align-items:flex-start">
+        <input type="checkbox" id="agree">
+        <span>I have read and understood the instructions.</span>
+      </label>
+      <p><button class="btn" id="begin" disabled>Start Test →</button></p>
+    </section>
+  </main>
+  <script>
+    const params=new URLSearchParams(location.search);
+    const test=params.get("test")||"foundation-01";
+    const exam=params.get("exam")||"jee-main";
+    document.getElementById("testName").textContent=test==="foundation-01"?"Foundation Practice Test":"Practice Test";
+    const agree=document.getElementById("agree");
+    const begin=document.getElementById("begin");
+    agree.addEventListener("change",()=>begin.disabled=!agree.checked);
+    begin.addEventListener("click",()=>{
+      location.href="test-interface.html?test="+encodeURIComponent(test)+"&exam="+encodeURIComponent(exam);
+    });
+  </script>
+</body>
+</html>
