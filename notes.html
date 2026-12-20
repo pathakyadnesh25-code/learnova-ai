@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Notes | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px}
+    .notes-menu a{display:block;padding:11px;border-radius:9px;margin:5px 0}
+    .notes-menu a:hover{background:rgba(255,255,255,.08)}
+    .note-section{padding:24px;margin-bottom:17px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.035)}
+    .note-section h2{margin-top:0}
+    .note-search{width:100%;padding:13px;border-radius:10px;background:#171d30;color:inherit;border:1px solid rgba(255,255,255,.2);margin-bottom:20px}
+    .formula-box{padding:15px;border-radius:10px;background:rgba(125,105,255,.12);margin:12px 0;font-size:17px}
+    @media(max-width:760px){.notes-layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="chapter-learning.html">Chapter hub</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">CONCEPT LEARNING</span>
+    <h1>Study <span style="color:#8b7cff">notes.</span></h1>
+    <p id="notesSubtitle">Simple explanations to help you understand important concepts.</p>
+    <span class="tag" id="chapterTag">Chapter notes</span>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <input class="note-search" id="noteSearch" type="search" placeholder="Search within these notes...">
+    <div class="notes-layout">
+      <aside class="card notes-menu">
+        <h3>In this chapter</h3>
+        <a href="#overview">Overview</a>
+        <a href="#concepts">Key concepts</a>
+        <a href="#definitions">Definitions</a>
+        <a href="#examples">Examples</a>
+        <a href="#summary">Quick summary</a>
+        <button class="btn btn-outline" id="bookmarkNotes" type="button" style="width:100%;margin-top:15px">🔖 Bookmark notes</button>
+        <p id="bookmarkMessage" role="status"></p>
+      </aside>
+
+      <div id="notesContent">
+        <article class="note-section" id="overview">
+          <span class="eyebrow">01 · INTRODUCTION</span>
+          <h2>Overview</h2>
+          <p>Physics describes natural phenomena using measurable quantities. Measurement allows us to compare observations and express physical results accurately.</p>
+          <p>Every measurement contains a numerical value and a unit. For example, a length may be expressed as 5 metres.</p>
+        </article>
+
+        <article class="note-section" id="concepts">
+          <span class="eyebrow">02 · IMPORTANT CONCEPTS</span>
+          <h2>Physical quantities</h2>
+          <p>A physical quantity is a property that can be measured and expressed using a number and a unit.</p>
+          <h3>Fundamental quantities</h3>
+          <p>These are independent quantities. The SI system has seven base quantities:</p>
+          <ul>
+            <li>Length — metre (m)</li>
+            <li>Mass — kilogram (kg)</li>
+            <li>Time — second (s)</li>
+            <li>Electric current — ampere (A)</li>
+            <li>Temperature — kelvin (K)</li>
+            <li>Amount of substance — mole (mol)</li>
+            <li>Luminous intensity — candela (cd)</li>
+          </ul>
+          <h3>Derived quantities</h3>
+          <p>These are obtained by combining fundamental quantities. For example, speed is distance divided by time.</p>
+          <div class="formula-box">Speed = Distance ÷ Time</div>
+        </article>
+
+        <article class="note-section" id="definitions">
+          <span class="eyebrow">03 · DEFINITIONS</span>
+          <h2>Accuracy and precision</h2>
+          <p><strong>Accuracy:</strong> How close a measured value is to the true or accepted value.</p>
+          <p><strong>Precision:</strong> How close repeated measurements are to one another.</p>
+          <h3>Significant figures</h3>
+          <p>Significant figures are the meaningful digits in a measured quantity, including the digits known with certainty and the first uncertain digit.</p>
+        </article>
+
+        <article class="note-section" id="examples">
+          <span class="eyebrow">04 · EXAMPLES</span>
+          <h2>Dimensional formula of speed</h2>
+          <p>Speed = Distance / Time</p>
+          <p>Dimension of distance = [L]</p>
+          <p>Dimension of time = [T]</p>
+          <div class="formula-box">[Speed] = [L T⁻¹]</div>
+          <p>This is a starter worked example. Additional solved examples will be added in the chapter content stage.</p>
+        </article>
+
+        <article class="note-section" id="summary">
+          <span class="eyebrow">05 · RECAP</span>
+          <h2>Quick summary</h2>
+          <ul>
+            <li>Every physical measurement has a number and a unit.</li>
+            <li>The SI system uses seven fundamental quantities.</li>
+            <li>Derived quantities are combinations of fundamental quantities.</li>
+            <li>Accuracy and precision describe different aspects of measurement.</li>
+            <li>Dimensional analysis helps check physical equations.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(location.search);
+  const exam = params.get("exam") || "jee-main";
+  const subject = params.get("subject") || "physics";
+  const chapter = params.get("chapter") || "Units and Measurements";
+
+  document.getElementById("notesSubtitle").textContent = chapter + " · " + subject + " · Study notes";
+  document.getElementById("chapterTag").textContent = chapter;
+
+  document.querySelectorAll(".notes-menu a").forEach(function (link) {
+    link.href = link.getAttribute("href");
+  });
+
+  const search = document.getElementById("noteSearch");
+  search.addEventListener("input", function () {
+    const term = search.value.toLowerCase();
+    document.querySelectorAll("#notesContent .note-section").forEach(function (section) {
+      section.hidden = term && !section.textContent.toLowerCase().includes(term);
+    });
+  });
+
+  document.getElementById("bookmarkNotes").addEventListener("click", function () {
+    const key = "learnovaBookmarks";
+    let items = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(saved)) items = saved;
+    } catch (e) {}
+
+    const title = chapter + " — Notes";
+    if (!items.some(item => typeof item === "object" && item.title === title && item.exam === exam)) {
+      items.push({title:title,description:"Study notes · " + subject,exam:exam,chapter:chapter});
+      localStorage.setItem(key, JSON.stringify(items));
+      document.getElementById("bookmarkMessage").textContent = "Notes bookmarked on this device.";
+    } else {
+      document.getElementById("bookmarkMessage").textContent = "These notes are already bookmarked.";
+    }
+  });
+});
+</script>
+</body>
+</html>
