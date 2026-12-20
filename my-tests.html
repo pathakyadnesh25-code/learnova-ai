@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tests | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .test-item{padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:15px;margin-bottom:13px;background:rgba(255,255,255,.04)}
+    .test-item p{opacity:.75}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="student-dashboard.html">Dashboard</a><a href="my-courses.html">My Courses</a><a href="my-progress.html">Progress</a><a href="my-tests.html">My Tests</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="profile.html">Profile</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">TEST CENTRE</span>
+    <h1>My <span style="color:#8b7cff">tests.</span></h1>
+    <p>Explore mock tests and review your previous attempts.</p>
+  </div></section>
+
+  <section class="section"><div class="container grid">
+    <article class="card"><div class="icon-box">📝</div><h3>Mock Tests</h3><p>Explore available full-length and examination-style mock tests.</p><a class="btn btn-primary" href="mock-tests.html">Explore mock tests</a></article>
+    <article class="card"><div class="icon-box">📊</div><h3>Test Analysis</h3><p>Review performance, accuracy and areas that need improvement.</p><a class="btn btn-outline" href="test-analysis.html">View analysis</a></article>
+    <article class="card"><div class="icon-box">🏆</div><h3>Test Results</h3><p>Access result information after a completed test attempt.</p><a class="btn btn-outline" href="test-result.html">View latest result</a></article>
+  </div></section>
+
+  <section class="section"><div class="container card">
+    <span class="eyebrow">YOUR TEST HISTORY</span>
+    <h2>Previous attempts</h2>
+    <p id="testSummary">Loading your test history...</p>
+    <div id="testHistory"></div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  let tests = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem("learnovaTests"));
+    if (Array.isArray(saved)) tests = saved;
+  } catch (e) {}
+
+  const history = document.getElementById("testHistory");
+  document.getElementById("testSummary").textContent =
+    tests.length + " test attempt(s) recorded in this browser.";
+
+  if (!tests.length) {
+    history.textContent = "No tests attempted yet. Explore the mock-test section to begin when tests are available.";
+    return;
+  }
+
+  tests.slice().reverse().forEach(function (test) {
+    const card = document.createElement("article");
+    card.className = "test-item";
+
+    const heading = document.createElement("h3");
+    heading.textContent = test.name || test.title || "Practice test";
+
+    const detail = document.createElement("p");
+    const score = test.score == null ? "Score not available" : "Score: " + test.score;
+    const date = test.date ? " · " + test.date : "";
+    detail.textContent = score + date;
+
+    card.append(heading, detail);
+    history.appendChild(card);
+  });
+});
+</script>
+</body>
+</html>
