@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Subjects | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .learning-card{padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.045);transition:.25s}
+    .learning-card:hover{transform:translateY(-5px);border-color:#8170ff}
+    .learning-card .icon-box{font-size:27px}
+    .learning-card a{display:inline-block;margin-top:12px}
+    .exam-select{padding:12px;border-radius:10px;background:#171d30;color:inherit;border:1px solid rgba(255,255,255,.2);max-width:100%;width:100%}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="examinations.html">Examinations</a>
+    <a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a>
+  </nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="student-dashboard.html">My Dashboard</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">YOUR LEARNING PATHWAY</span>
+    <h1 id="pageTitle">Explore your <span style="color:#8b7cff">subjects.</span></h1>
+    <p id="pageDescription">Choose a subject and begin exploring its chapters.</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="card" style="margin-bottom:25px">
+      <label for="examSelect">Select examination</label>
+      <select class="exam-select" id="examSelect">
+        <option value="jee-main">JEE Main</option>
+        <option value="jee-advanced">JEE Advanced</option>
+        <option value="neet-ug">NEET UG</option>
+        <option value="mht-cet">MHT-CET</option>
+      </select>
+    </div>
+
+    <div class="section-heading">
+      <h2>Choose your subject</h2>
+      <p id="subjectCount">Explore the subjects available for your examination.</p>
+    </div>
+    <div class="grid" id="subjectGrid"></div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const exams = {
+    "jee-main": {
+      name: "JEE Main",
+      description: "Build your engineering entrance preparation with Physics, Chemistry and Mathematics.",
+      subjects: [
+        ["⚛️","Physics","Concepts, numerical problems and important formulas."],
+        ["🧪","Chemistry","Physical, Organic and Inorganic Chemistry."],
+        ["📐","Mathematics","Algebra, Calculus, Coordinate Geometry and more."]
+      ]
+    },
+    "jee-advanced": {
+      name: "JEE Advanced",
+      description: "Explore deeper concepts and advanced problem-solving in all three subjects.",
+      subjects: [
+        ["⚛️","Physics","Advanced mechanics, electricity, optics and modern physics."],
+        ["🧪","Chemistry","Advanced Physical, Organic and Inorganic Chemistry."],
+        ["📐","Mathematics","Advanced algebra, calculus and coordinate geometry."]
+      ]
+    },
+    "neet-ug": {
+      name: "NEET UG",
+      description: "Prepare for medical entrance examinations with Biology, Physics and Chemistry.",
+      subjects: [
+        ["🧬","Biology","Botany, Zoology and biological concepts."],
+        ["⚛️","Physics","Concepts, derivations and numerical practice."],
+        ["🧪","Chemistry","Physical, Organic and Inorganic Chemistry."]
+      ]
+    },
+    "mht-cet": {
+      name: "MHT-CET",
+      description: "Choose the PCM or PCB subject pathway for Maharashtra CET preparation.",
+      subjects: [
+        ["⚛️","Physics","Physics concepts and numerical practice."],
+        ["🧪","Chemistry","Chemistry concepts and question practice."],
+        ["📐","Mathematics","Mathematics for the PCM pathway."],
+        ["🧬","Biology","Biology for the PCB pathway."]
+      ]
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  let selectedExam = params.get("exam") || "jee-main";
+  if (!exams[selectedExam]) selectedExam = "jee-main";
+
+  const select = document.getElementById("examSelect");
+  const grid = document.getElementById("subjectGrid");
+  select.value = selectedExam;
+
+  function render() {
+    const exam = exams[select.value];
+    document.getElementById("pageTitle").textContent = exam.name + " Subjects";
+    document.getElementById("pageDescription").textContent = exam.description;
+    document.getElementById("subjectCount").textContent = exam.subjects.length + " subject pathways available.";
+
+    grid.innerHTML = "";
+    exam.subjects.forEach(function (subject) {
+      const card = document.createElement("article");
+      card.className = "learning-card";
+
+      const icon = document.createElement("div");
+      icon.className = "icon-box";
+      icon.textContent = subject[0];
+
+      const title = document.createElement("h3");
+      title.textContent = subject[1];
+
+      const desc = document.createElement("p");
+      desc.textContent = subject[2];
+
+      const link = document.createElement("a");
+      link.className = "btn btn-primary";
+      link.href = "chapters.html?exam=" + encodeURIComponent(select.value) + "&subject=" + encodeURIComponent(subject[1].toLowerCase());
+      link.textContent = "Explore chapters →";
+
+      card.append(icon, title, desc, link);
+      grid.appendChild(card);
+    });
+
+    const url = new URL(location.href);
+    url.searchParams.set("exam", select.value);
+    history.replaceState({}, "", url);
+  }
+
+  select.addEventListener("change", render);
+  render();
+});
+</script>
+</body>
+</html>
