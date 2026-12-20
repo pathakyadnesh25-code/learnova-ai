@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Contact the LEARNOVA.AI team for questions, feedback and support.">
+  <title>Contact Us | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container navbar">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a>
+    </nav>
+    <div class="nav-actions"><a class="btn btn-outline" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Get Started</a></div>
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">WE ARE HERE TO HELP</span>
+      <h1>Let's start a <span style="color:#8b7cff">conversation.</span></h1>
+      <p>Have a question, suggestion or feedback? Send us a message.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid">
+      <div class="card">
+        <span class="eyebrow">CONTACT INFORMATION</span>
+        <h2>We would love to hear from you.</h2>
+        <p>Use the contact form to share your question or feedback. Our support contact details will be published here when the official support channels are ready.</p>
+        <div style="margin-top:28px">
+          <h3>📩 General enquiries</h3>
+          <p>Questions about the platform, courses and learning resources.</p>
+          <h3>🛠️ Technical support</h3>
+          <p>Report website issues, account problems or technical difficulties.</p>
+          <h3>💬 Feedback</h3>
+          <p>Share ideas that could make LEARNOVA.AI better for students.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">SEND A MESSAGE</span>
+        <h2>Contact form</h2>
+        <form id="contactForm">
+          <label for="contactName">Your name</label>
+          <input id="contactName" name="name" type="text" placeholder="Enter your name" required>
+
+          <label for="contactEmail">Email address</label>
+          <input id="contactEmail" name="email" type="email" placeholder="Enter your email" required>
+
+          <label for="contactSubject">Subject</label>
+          <select id="contactSubject" name="subject" required>
+            <option value="">Choose a subject</option>
+            <option>General enquiry</option>
+            <option>Technical support</option>
+            <option>Course or study material</option>
+            <option>Feedback and suggestions</option>
+            <option>Other</option>
+          </select>
+
+          <label for="contactMessage">Your message</label>
+          <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+          <button class="btn btn-primary" type="submit">Prepare message</button>
+          <p id="contactStatus" role="status" aria-live="polite" style="font-size:13px;margin-top:12px"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><h3>LEARNOVA.AI</h3><p>A new era of learning.</p></div>
+    <div><h4>Explore</h4><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="features.html">Features</a></div>
+    <div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQs</a></div>
+    <div><h4>Account</h4><a href="login.html">Login</a><a href="signup.html">Sign up</a><a href="pricing.html">Pricing</a></div>
+  </div>
+  <div class="container"><p>© 2026 LEARNOVA.AI. All rights reserved.</p></div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("contactStatus");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const name = data.get("name").trim();
+    const email = data.get("email").trim();
+    const subject = data.get("subject");
+    const message = data.get("message").trim();
+
+    const body =
+      "Name: " + name + "\n" +
+      "Email: " + email + "\n\n" +
+      "Message:\n" + message;
+
+    const mailto = "mailto:YOUR_SUPPORT_EMAIL@example.com" +
+      "?subject=" + encodeURIComponent("[LEARNOVA.AI] " + subject) +
+      "&body=" + encodeURIComponent(body);
+
+    status.textContent = "Your email application will open. Add the official support email address in this page's code before publishing.";
+    window.location.href = mailto;
+  });
+});
+</script>
+</body>
+</html>
