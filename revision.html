@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revision Centre | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .revision-panel{padding:23px;border:1px solid rgba(255,255,255,.12);border-radius:17px;background:rgba(255,255,255,.04)}
+    .revision-progress{height:11px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden;margin:15px 0}
+    .revision-progress div{height:100%;width:0;background:linear-gradient(90deg,#7b61ff,#42d7e8);transition:width .3s}
+    .revision-item{display:flex;align-items:center;gap:12px;padding:15px 5px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .revision-item input{width:19px;height:19px;accent-color:#8b7cff;flex-shrink:0}
+    .revision-item span{flex:1}
+    .revision-item.completed span{text-decoration:line-through;opacity:.55}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="chapter-learning.html">Chapter hub</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">REVISE AND RETAIN</span>
+    <h1>Revision <span style="color:#8b7cff">centre.</span></h1>
+    <p id="revisionSubtitle">Organise your revision and keep track of completed topics.</p>
+    <span class="tag">Your revision checklist</span>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="grid">
+      <article class="revision-panel">
+        <span class="eyebrow">REVISION PROGRESS</span>
+        <h2 id="progressPercent">0%</h2>
+        <div class="revision-progress"><div id="progressBar"></div></div>
+        <p id="progressText">0 of 0 topics completed.</p>
+      </article>
+
+      <article class="revision-panel">
+        <span class="eyebrow">REVISION METHOD</span>
+        <h2>Study smarter</h2>
+        <ul>
+          <li>Review your chapter notes.</li>
+          <li>Recall important formulas without looking.</li>
+          <li>Practise questions from memory.</li>
+          <li>Revisit concepts you find difficult.</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="card" style="margin-top:22px">
+      <span class="eyebrow">YOUR CHECKLIST</span>
+      <h2 id="checklistTitle">Chapter revision checklist</h2>
+      <p>Tick each task after completing it. Your checklist is saved in this browser.</p>
+      <div id="revisionList"></div>
+      <button class="btn btn-outline" id="resetRevision" type="button" style="margin-top:20px">Reset checklist</button>
+      <p id="revisionMessage" role="status"></p>
+    </article>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(location.search);
+  const exam = params.get("exam") || "jee-main";
+  const subject = params.get("subject") || "physics";
+  const chapter = params.get("chapter") || "Units and Measurements";
+
+  document.getElementById("revisionSubtitle").textContent =
+    chapter + " · " + subject + " · Revision checklist";
+  document.getElementById("checklistTitle").textContent = chapter + " Revision";
+
+  const tasks = [
+    "Read the complete chapter notes",
+    "Understand all important concepts",
+    "Revise important definitions",
+    "Memorise and practise formulas",
+    "Solve worked examples",
+    "Complete chapter practice questions",
+    "Review mistakes and weak topics",
+    "Take a chapter test"
+  ];
+
+  const storageKey = "learnovaRevision_" + exam + "_" + subject + "_" + chapter;
+  const list = document.getElementById("revisionList");
+
+  function readProgress() {
+    try {
+      const data = JSON.parse(localStorage.getItem(storageKey));
+      return Array.isArray(data) ? data : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function render() {
+    const completed = readProgress();
+    list.innerHTML = "";
+
+    tasks.forEach(function (task, index) {
+      const row = document.createElement("label");
+      row.className = "revision-item" + (completed.includes(index) ? " completed" : "");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = completed.includes(index);
+      checkbox.addEventListener("change", function () {
+        let updated = readProgress();
+        if (checkbox.checked && !updated.includes(index)) updated.push(index);
+        if (!checkbox.checked) updated = updated.filter(value => value !== index);
+        localStorage.setItem(storageKey, JSON.stringify(updated));
+        render();
+      });
+
+      const text = document.createElement("span");
+      text.textContent = task;
+      row.append(checkbox, text);
+      list.appendChild(row);
+    });
+
+    const count = completed.length;
+    const percent = Math.round(count / tasks.length * 100);
+    document.getElementById("progressPercent").textContent = percent + "%";
+    document.getElementById("progressBar").style.width = percent + "%";
+    document.getElementById("progressText").textContent =
+      count + " of " + tasks.length + " revision tasks completed.";
+  }
+
+  document.getElementById("resetRevision").addEventListener("click", function () {
+    if (confirm("Reset the revision checklist for this chapter?")) {
+      localStorage.removeItem(storageKey);
+      document.getElementById("revisionMessage").textContent = "Revision checklist reset.";
+      render();
+    }
+  });
+
+  render();
+});
+</script>
+</body>
+</html>
