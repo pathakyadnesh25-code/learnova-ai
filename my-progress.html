@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Progress | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .stat{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:17px;background:rgba(255,255,255,.04)}
+    .stat strong{display:block;font-size:29px;margin-top:8px}
+    .progress-track{height:10px;background:rgba(255,255,255,.12);border-radius:20px;overflow:hidden}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#7b61ff,#42d7e8)}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="student-dashboard.html">Dashboard</a><a href="my-courses.html">My Courses</a><a href="my-progress.html">Progress</a><a href="study-planner.html">Study Planner</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="profile.html">Profile</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">YOUR PERFORMANCE</span>
+    <h1>Track your <span style="color:#8b7cff">progress.</span></h1>
+    <p>Understand your learning activity and keep improving step by step.</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="grid">
+      <article class="stat"><p>⏱️ Study time today</p><strong id="todayTime">0 min</strong></article>
+      <article class="stat"><p>📝 Tests attempted</p><strong id="testsDone">0</strong></article>
+      <article class="stat"><p>🔖 Saved bookmarks</p><strong id="savedCount">0</strong></article>
+      <article class="stat"><p>🎯 Daily target</p><strong id="dailyTarget">Not set</strong></article>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container grid">
+    <article class="card">
+      <span class="eyebrow">DAILY STUDY TARGET</span>
+      <h2>Your consistency</h2>
+      <div class="progress-track"><div class="progress-fill" id="dailyProgress" style="width:0%"></div></div>
+      <p id="dailyText">Set a study goal to begin tracking.</p>
+      <a class="btn btn-primary" href="study-planner.html">Update study plan</a>
+    </article>
+    <article class="card">
+      <span class="eyebrow">TEST PERFORMANCE</span>
+      <h2>Your test history</h2>
+      <div id="testHistory"><p>No test attempts recorded in this browser yet.</p></div>
+      <a href="my-tests.html">View all tests →</a>
+    </article>
+  </div></section>
+
+  <section class="section"><div class="container card">
+    <span class="eyebrow">NEXT STEP</span>
+    <h2>Make your next study session count.</h2>
+    <p>Use your planner, revise difficult topics and practise questions regularly.</p>
+    <a class="btn btn-primary" href="practice.html">Start practising</a>
+    <a class="btn btn-outline" href="revision.html">Open revision centre</a>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function read(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+    catch (e) { return fallback; }
+  }
+
+  const minutes = Number(read("learnovaStudyMinutesToday", 0)) || 0;
+  const tests = read("learnovaTests", []);
+  const bookmarks = read("learnovaBookmarks", []);
+  const plan = read("learnovaStudyPlan", {});
+  const goal = Number(plan.dailyGoal) || 0;
+
+  document.getElementById("todayTime").textContent =
+    minutes >= 60 ? Math.floor(minutes / 60) + " hr " + minutes % 60 + " min" : minutes + " min";
+  document.getElementById("testsDone").textContent = Array.isArray(tests) ? tests.length : 0;
+  document.getElementById("savedCount").textContent = Array.isArray(bookmarks) ? bookmarks.length : 0;
+  document.getElementById("dailyTarget").textContent = goal ? goal + " min" : "Not set";
+
+  const percent = goal ? Math.min(100, minutes / goal * 100) : 0;
+  document.getElementById("dailyProgress").style.width = percent + "%";
+  document.getElementById("dailyText").textContent = goal ?
+    minutes + " of " + goal + " minutes completed (" + Math.round(percent) + "%)." :
+    "Set a daily study target in your planner.";
+
+  const history = document.getElementById("testHistory");
+  if (Array.isArray(tests) && tests.length) {
+    history.innerHTML = "";
+    tests.slice(-5).reverse().forEach(function (test) {
+      const item = document.createElement("p");
+      const name = test.name || test.title || "Practice test";
+      item.textContent = name + (test.score != null ? " — Score: " + test.score : "");
+      history.appendChild(item);
+    });
+  }
+});
+</script>
+</body>
+</html>
