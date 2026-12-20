@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Lessons | LEARNOVA.AI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+  <style>
+    .video-card{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.04)}
+    .video-placeholder{aspect-ratio:16/9;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#211c48,#142b43);font-size:42px;margin-bottom:17px}
+    .video-search{width:100%;padding:13px;border-radius:10px;background:#171d30;color:inherit;border:1px solid rgba(255,255,255,.2);margin:20px 0}
+    .video-card a{display:inline-block;margin-top:12px}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="container navbar">
+  <a class="brand" href="index.html"><span class="brand-mark">L</span> LEARNOVA<span>.AI</span></a>
+  <nav class="nav-links"><a href="examinations.html">Examinations</a><a href="courses.html">Courses</a><a href="student-dashboard.html">Dashboard</a></nav>
+  <div class="nav-actions"><a class="btn btn-outline" href="chapter-learning.html">Chapter hub</a></div>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="container">
+    <span class="eyebrow">VISUAL LEARNING</span>
+    <h1>Video <span style="color:#8b7cff">lessons.</span></h1>
+    <p id="videoSubtitle">Learn difficult concepts with visual explanations and guided lessons.</p>
+    <span class="tag">Video library</span>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <input class="video-search" type="search" id="videoSearch" placeholder="Search video topics...">
+
+    <div class="grid" id="videoGrid">
+      <article class="video-card" data-search="units measurements introduction physics">
+        <div class="video-placeholder">▶</div>
+        <span class="tag">Physics</span>
+        <h3>Introduction to Units and Measurements</h3>
+        <p>Understand physical quantities, units and measurement basics.</p>
+        <p style="opacity:.65;font-size:13px">Video link will be added after source verification.</p>
+      </article>
+
+      <article class="video-card" data-search="si units fundamental derived quantities">
+        <div class="video-placeholder">▶</div>
+        <span class="tag">Physics</span>
+        <h3>SI Units and Physical Quantities</h3>
+        <p>Learn the seven fundamental quantities and derived units.</p>
+        <p style="opacity:.65;font-size:13px">Video link will be added after source verification.</p>
+      </article>
+
+      <article class="video-card" data-search="dimensional analysis physics">
+        <div class="video-placeholder">▶</div>
+        <span class="tag">Physics</span>
+        <h3>Dimensional Analysis</h3>
+        <p>Understand dimensions and how to check physical equations.</p>
+        <p style="opacity:.65;font-size:13px">Video link will be added after source verification.</p>
+      </article>
+    </div>
+
+    <p id="noVideos" hidden>No matching video topics found.</p>
+    <div class="card" style="margin-top:25px">
+      <h2>How video lessons will work</h2>
+      <ul>
+        <li>Videos will be organised by examination, subject and chapter.</li>
+        <li>Each lesson will include a title and verified video source.</li>
+        <li>Students will be able to mark lessons as watched.</li>
+        <li>Watched-video progress will be connected to the student dashboard later.</li>
+      </ul>
+    </div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="container"><p>© 2026 LEARNOVA.AI. A new era of learning.</p></div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(location.search);
+  const chapter = params.get("chapter") || "Units and Measurements";
+  const subject = params.get("subject") || "Physics";
+  document.getElementById("videoSubtitle").textContent =
+    chapter + " · " + subject + " · Video learning";
+
+  const search = document.getElementById("videoSearch");
+  const cards = Array.from(document.querySelectorAll(".video-card"));
+
+  search.addEventListener("input", function () {
+    const term = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(function (card) {
+      const match = (card.textContent + " " + card.dataset.search).toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    document.getElementById("noVideos").hidden = visible > 0;
+  });
+});
+</script>
+</body>
+</html>
